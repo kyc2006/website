@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>郭晏丞 | 個人履歷</title>
+<style>
+  :root {
+    --primary: #1a56db;
+    --primary-light: #e8f0fe;
+    --dark: #1e293b;
+    --gray: #64748b;
+    --light: #f8fafc;
+    --border: #e2e8f0;
+    --white: #ffffff;
+    --accent: #0ea5e9;
+    --success: #10b981;
+    --warn: #f59e0b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', sans-serif; color: var(--dark); background: var(--light); line-height: 1.7; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 60px;
+  }
+  .nav-brand { font-weight: 700; font-size: 1.1rem; color: var(--primary); }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--gray); font-size: 0.9rem; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--primary); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #1a56db 0%, #0ea5e9 100%);
+    color: white; padding: 5rem 2rem 4rem;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%);
+  }
+  .avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    border: 3px solid rgba(255,255,255,0.5);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 1.5rem;
+    overflow:hidden;
+  }
+
+  .avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:50%;
+  }
+  .hero h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .hero .subtitle { font-size: 1.1rem; opacity: 0.9; margin-bottom: 1rem; }
+  .hero .tags { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
+  .tag {
+    background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3);
+    padding: 0.25rem 0.75rem; border-radius: 99px; font-size: 0.82rem;
+  }
+
+  /* CONTAINER */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* SECTIONS */
+  section { padding: 3.5rem 0; }
+  section:not(:last-of-type) { border-bottom: 1px solid var(--border); }
+  .section-title {
+    font-size: 1.3rem; font-weight: 700; color: var(--primary);
+    margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;
+  }
+  .section-title::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  /* UCAN CARDS */
+  .ucan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+  .ucan-card {
+    background: white; border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.25rem; transition: box-shadow 0.2s;
+  }
+  .ucan-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+  .ucan-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 1rem; color: var(--dark); }
+  .skill-bar-wrap { margin-bottom: 0.75rem; }
+  .skill-label { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--gray); margin-bottom: 0.3rem; }
+  .skill-bar { height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .skill-bar-fill { height: 100%; border-radius: 99px; transition: width 1s ease; }
+  .fill-blue { background: var(--primary); }
+  .fill-teal { background: var(--success); }
+  .fill-amber { background: var(--warn); }
+  .fill-red { background: #ef4444; }
+
+  /* PERSONALITY */
+  .personality-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .personality-card {
+    background: white; border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.25rem; text-align: center;
+  }
+  .p-code { font-size: 2.5rem; font-weight: 700; color: var(--primary); }
+  .p-name { font-size: 0.9rem; color: var(--gray); margin-top: 0.25rem; }
+  .p-score { font-size: 1.1rem; font-weight: 600; margin-top: 0.5rem; }
+  .p-desc { font-size: 0.8rem; color: var(--gray); margin-top: 0.5rem; line-height: 1.5; }
+
+  /* JOB */
+  .job-card {
+    background: white; border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.5rem; margin-bottom: 1rem;
+  }
+  .job-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+  .job-title { font-size: 1.2rem; font-weight: 700; color: var(--dark); }
+  .job-company { color: var(--primary); font-weight: 600; margin-top: 0.2rem; font-size: 0.95rem; }
+  .job-badge {
+    background: var(--primary-light); color: var(--primary);
+    padding: 0.25rem 0.75rem; border-radius: 99px; font-size: 0.78rem; font-weight: 600;
+    white-space: nowrap;
+  }
+  .job-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .job-meta span { font-size: 0.82rem; color: var(--gray); display: flex; align-items: center; gap: 0.3rem; }
+  .job-section-title { font-size: 0.88rem; font-weight: 600; color: var(--dark); margin: 1rem 0 0.5rem; }
+  .job-list { list-style: none; padding: 0; }
+  .job-list li { font-size: 0.88rem; color: var(--gray); padding: 0.25rem 0; padding-left: 1rem; position: relative; }
+  .job-list li::before { content: '▸'; position: absolute; left: 0; color: var(--primary); }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+  .skill-tag {
+    background: var(--light); border: 1px solid var(--border);
+    padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.78rem; color: var(--gray);
+  }
+
+  /* RESUME */
+  .resume-section { margin-bottom: 2rem; }
+  .resume-intro {
+    background: white; border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.5rem; font-size: 0.95rem; line-height: 1.9; color: var(--dark);
+  }
+  .resume-intro p { margin-bottom: 1rem; }
+  .resume-intro p:last-child { margin-bottom: 0; }
+
+  /* PLAN */
+  .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .plan-card {
+    background: white; border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.25rem;
+  }
+  .plan-year { font-size: 0.78rem; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  .plan-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; }
+  .plan-items { list-style: none; }
+  .plan-items li { font-size: 0.85rem; color: var(--gray); padding: 0.3rem 0; border-bottom: 1px solid var(--border); }
+  .plan-items li:last-child { border-bottom: none; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); color: rgba(255,255,255,0.7);
+    text-align: center; padding: 2rem; font-size: 0.85rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 1rem; }
+    .hero { padding: 3rem 1rem; }
+    .hero h1 { font-size: 1.7rem; }
+    .container { padding: 0 1rem; }
+    section { padding: 2.5rem 0; }
+  }
+  @media (max-width: 480px) {
+    .nav-links a { font-size: 0.8rem; }
+    .nav-brand { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">郭晏丞</div>
+  <ul class="nav-links">
+    <li><a href="#ucan">UCAN 測驗</a></li>
+    <li><a href="#job">目標職缺</a></li>
+    <li><a href="#resume">自傳履歷</a></li>
+    <li><a href="#plan">未來規劃</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="avatar">
+    <img src="avatar.jpg" alt="Avatar">
+  </div>
+  <h1>郭晏丞</h1>
+  <p class="subtitle">靜宜大學 資訊管理學系 大二 ｜ 學號 411312236</p>
+  <div class="tags">
+    <span class="tag">MIS 管理資訊系統</span>
+    <span class="tag">資訊科技</span>
+    <span class="tag">系統分析</span>
+    <span class="tag">目標：科技業 / 教育業</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- UCAN -->
+  <section id="ucan">
+    <h2 class="section-title">📊 UCAN 職涯測驗結果</h2>
+
+    <div class="ucan-grid">
+      <!-- 職業興趣 -->
+      <div class="ucan-card">
+        <h3>🎯 職業興趣（前三名）</h3>
+        <div class="skill-bar-wrap">
+          <div class="skill-label"><span>企業經營管理</span><span>4.40 / PR99</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill fill-blue" style="width:88%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-label"><span>資訊科技</span><span>4.40 / PR98</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill fill-blue" style="width:88%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-label"><span>司法、法律與公共安全</span><span>4.40 / PR98</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill fill-blue" style="width:88%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-label"><span>金融財務</span><span>4.10 / PR97</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill fill-teal" style="width:82%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-label"><span>醫療保健</span><span>4.10 / PR97</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill fill-teal" style="width:82%"></div></div>
+        </div>
+      </div>
+
+      <!-- 職業性格 -->
+      <div class="ucan-card">
+        <h3>🧠 職業性格代碼</h3>
+        <div style="display:flex;gap:0.75rem;margin-bottom:1rem;">
+          <div style="flex:1;background:var(--primary-light);border-radius:10px;padding:0.75rem;text-align:center;">
+            <div class="p-code">C</div><div class="p-name">事務型</div><div class="p-score">12/12</div>
+          </div>
+          <div style="flex:1;background:#e0f2fe;border-radius:10px;padding:0.75rem;text-align:center;">
+            <div class="p-code" style="color:#0ea5e9">E</div><div class="p-name">企業型</div><div class="p-score">10/12</div>
+          </div>
+          <div style="flex:1;background:#fef3c7;border-radius:10px;padding:0.75rem;text-align:center;">
+            <div class="p-code" style="color:#d97706">R</div><div class="p-name">實用型</div><div class="p-score">10/12</div>
+          </div>
+        </div>
+        <p style="font-size:0.82rem;color:var(--gray);line-height:1.6;">
+          <strong>CER 型</strong>：謹慎精確、樂於處理數據文書（C），同時具備冒險精神與領導欲（E），重視實作與按部就班（R）。
+        </p>
+      </div>
+
+      <!-- 共通職能 -->
+      <div class="ucan-card">
+        <h3>💼 職場共通職能</h3>
+        <div class="skill-bar-wrap">
+          <div class="skill-label"><span>創新</span><span>3.5 / PR39（中等）</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill fill-teal" style="width:70%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-label"><span>團隊合作</span><span>3.57 / PR24（加強）</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill fill-amber" style="width:71%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-label"><span>問題解決</span><span>3.5 / PR33（加強）</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill fill-amber" style="width:70%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-label"><span>溝通表達</span><span>3.0 / PR11（待加強）</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill fill-red" style="width:60%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-label"><span>持續學習</span><span>3.0 / PR13（待加強）</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill fill-red" style="width:60%"></div></div>
+        </div>
+      </div>
+
+      <!-- 專業職能 -->
+      <div class="ucan-card">
+        <h3>🖥️ 專業職能：網路規劃與建置管理</h3>
+        <div class="skill-bar-wrap">
+          <div class="skill-label"><span>網路系統建置</span><span>3.67分</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill fill-blue" style="width:73%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-label"><span>網路維運管理</span><span>3.50分</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill fill-blue" style="width:70%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-label"><span>網路系統規劃</span><span>3.43分</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill fill-blue" style="width:68%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-label"><span>網路需求分析</span><span>3.00分</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill fill-amber" style="width:60%"></div></div>
+        </div>
+        <p style="margin-top:0.75rem;font-size:0.78rem;color:var(--gray);">整體平均 3.43分 / PR52，屬中等能力。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOB -->
+  <section id="job">
+    <h2 class="section-title">🔍 目標職缺</h2>
+
+    <div class="job-card">
+      <div class="job-header">
+        <div>
+          <div class="job-title">MIS 系統管理人員（資訊管理師）</div>
+          <div class="job-company">台灣積體電路製造股份有限公司（台積電）</div>
+        </div>
+        <span class="job-badge">最有興趣</span>
+      </div>
+
+      <div class="job-meta">
+        <span>📍 新竹科學園區</span>
+        <span>💰 月薪 45,000 – 65,000</span>
+        <span>🎓 大學以上（資管/資工/電機相關）</span>
+        <span>⏰ 日班</span>
+      </div>
+
+      <div class="job-section-title">工作內容</div>
+      <ul class="job-list">
+        <li>負責公司內部資訊系統的規劃、建置、維護與管理</li>
+        <li>提供員工電腦軟硬體問題排除及技術支援（Help Desk）</li>
+        <li>管理伺服器、網路設備及資訊安全設施</li>
+        <li>協助 ERP / MES / HR 系統的導入與維運</li>
+        <li>撰寫系統操作手冊與維護文件</li>
+        <li>與跨部門協作，分析業務需求並提出系統改善方案</li>
+      </ul>
+
+      <div class="job-section-title">工作要求</div>
+      <ul class="job-list">
+        <li>熟悉 Windows Server、Linux 系統操作</li>
+        <li>了解網路架構（TCP/IP、VLAN、防火牆）</li>
+        <li>具備資料庫基礎（SQL Server / MySQL）</li>
+        <li>具良好溝通表達與問題解決能力</li>
+        <li>具 CCNA、CompTIA A+、MOS 等相關證照佳</li>
+      </ul>
+
+      <div class="job-section-title">相關技能需求</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Windows Server</span>
+        <span class="skill-tag">Linux</span>
+        <span class="skill-tag">TCP/IP</span>
+        <span class="skill-tag">資訊安全</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">系統分析</span>
+        <span class="skill-tag">ERP</span>
+        <span class="skill-tag">CCNA</span>
+        <span class="skill-tag">文件撰寫</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section id="resume">
+    <h2 class="section-title">📝 自傳履歷</h2>
+
+    <div class="resume-section">
+      <div class="resume-intro">
+        <p>
+          您好，我是<strong>郭晏丞</strong>，目前就讀靜宜大學資訊管理學系大二，學號 411312236。
+          自幼對於資訊科技充滿好奇，選擇資管系是希望將對科技的熱情與管理思維結合，培養成為能在科技業貢獻所長的專業人才。
+        </p>
+        <p>
+          根據 UCAN 職涯測驗，我的職業興趣以<strong>企業經營管理、資訊科技</strong>為最高，顯示我對 IT 系統整合與組織運作有高度熱情。
+          職業性格代碼為 <strong>CER（事務型、企業型、實用型）</strong>，代表我個性謹慎精確、做事有條理，同時具備領導規劃能力與動手實作的意願——這些特質正與 MIS 系統管理人員所需高度吻合。
+        </p>
+        <p>
+          目前雖然各項共通職能仍屬中等程度，但我深知每一項能力都需要透過實際工作與學習累積。
+          在溝通表達與持續學習方面，我規劃透過選修相關課程、積極參加社團與實習機會，逐步強化這兩項較弱的職能。
+          除了在學期間擔任補習班老師累積教學與溝通經驗外，我也持續關注科技業動態，期望能在畢業後進入科技園區，以 MIS 人員的角色為企業的資訊化運作貢獻一份力量。
+        </p>
+        <p>
+          我相信，MIS 職位不僅需要技術能力，更需要跨部門協調與系統分析的思維。
+          我的資管背景讓我具備系統開發、資料庫、網路架構的基礎知識，而我在補習班的工作經驗也培養了我面對問題時的耐心與邏輯推理能力。
+          誠摯希望能有機會在貴公司展現所學，與團隊共同成長。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <section id="plan">
+    <h2 class="section-title">🚀 未來充實計畫</h2>
+    <div class="plan-grid">
+      <div class="plan-card">
+        <div class="plan-year">大二下（現在）</div>
+        <div class="plan-title">打好基礎</div>
+        <ul class="plan-items">
+          <li>修習作業系統、計算機網路</li>
+          <li>強化 SQL / 資料庫應用課程</li>
+          <li>開始備考 MOS 認證</li>
+          <li>持續在補習班累積溝通能力</li>
+        </ul>
+      </div>
+      <div class="plan-card">
+        <div class="plan-year">大三</div>
+        <div class="plan-title">技能擴展</div>
+        <ul class="plan-items">
+          <li>取得 CompTIA A+ 或 CCNA 證照</li>
+          <li>修習資訊安全、系統分析設計</li>
+          <li>參加學校 IT 相關社團或競賽</li>
+          <li>尋找暑期 MIS 相關實習機會</li>
+        </ul>
+      </div>
+      <div class="plan-card">
+        <div class="plan-year">大四</div>
+        <div class="plan-title">實戰準備</div>
+        <ul class="plan-items">
+          <li>完成至少一次企業 MIS 實習</li>
+          <li>製作完整的專案作品集</li>
+          <li>考取更高階資訊證照</li>
+          <li>積極投遞科技園區職缺</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>郭晏丞 · 靜宜大學資訊管理學系 · 學號 411312236</p>
+  <p style="margin-top:0.5rem;opacity:0.6;font-size:0.78rem;">個人履歷網頁 · 2026</p>
+</footer>
+
+</body>
+</html>
